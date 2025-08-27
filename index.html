@@ -3,18 +3,340 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dra. Even Frida Silva - Fisioterapia Humanizada</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght=400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-</head>
+    <title>Dra. Even Frida Silva - Fisioterapia Humanizada em Carapicuíba</title>
+    
+    <meta name="description" content="Fisioterapia especializada para crianças e adultos em Carapicuíba, SP. Tratamento humanizado para dores, reabilitação e bem-estar com a Dra. Even Frida Silva.">
+    <meta name="keywords" content="fisioterapia, carapicuíba, fisioterapeuta, dor nas costas, reabilitação, fisio kids, fisioterapia infantil, bem-estar">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+
+    <style>
+        /* --- 1. GERAL & VARIÁVEIS DE COR --- */
+        :root {
+            --cor-fundo-bege: #FAF3E0;
+            --cor-destaque-verde: #3A6B35;
+            --cor-texto-principal: #4A4A4A;
+            --cor-texto-claro: #FFFFFF;
+            --cor-whatsapp: #25D366;
+            --font-titulos: 'Montserrat', sans-serif;
+            --font-textos: 'Open Sans', sans-serif;
+        }
+
+        /* Reset básico e configurações do corpo da página */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-textos);
+            background-color: var(--cor-fundo-bege);
+            color: var(--cor-texto-principal);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 2. TIPOGRAFIA --- */
+        h1, h2, h3 {
+            font-family: var(--font-titulos);
+            color: var(--cor-destaque-verde);
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* --- 3. CABEÇALHO E NAVEGAÇÃO --- */
+        header {
+            background-color: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        header .logo p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--cor-texto-principal);
+            font-weight: 600;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--cor-destaque-verde);
+            border-bottom-color: var(--cor-destaque-verde);
+        }
+
+        /* --- 4. SEÇÃO DE DESTAQUE (HERO) --- */
+        .hero {
+            padding: 60px 0;
+            background-color: #fff;
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+
+        /* --- 5. BOTÕES (CALL TO ACTION) --- */
+        .btn-principal {
+            display: inline-block;
+            background-color: var(--cor-destaque-verde);
+            color: var(--cor-texto-claro);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-family: var(--font-titulos);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-principal:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- 6. SEÇÕES PADRÃO --- */
+        .section-padrao {
+            padding: 80px 0;
+        }
+
+        .section-padrao .section-descricao {
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            font-size: 1.1rem;
+            color: #666;
+            text-align: center;
+        }
+
+        /* --- 7. CARDS DE SERVIÇOS (Fisio Kids & Fisio Vida) --- */
+        .grid-servicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card-servico {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-servico:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .icon-servico {
+            font-size: 3rem;
+            color: var(--cor-destaque-verde);
+            margin-bottom: 20px;
+        }
+
+        #para-criancas {
+            background-color: #f0f8f0;
+        }
+        
+        .cta-central {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* --- 8. SEÇÃO DE AGENDAMENTO (WHATSAPP) --- */
+        #agendamento {
+            background-color: var(--cor-destaque-verde);
+            color: var(--cor-texto-claro);
+            text-align: center;
+        }
+
+        #agendamento h2 {
+            color: var(--cor-texto-claro);
+        }
+
+        #agendamento .section-descricao {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background-color: var(--cor-whatsapp);
+            color: var(--cor-texto-claro);
+            padding: 18px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+        }
+
+        .btn-whatsapp i {
+            font-size: 1.5rem;
+        }
+
+        /* --- 9. CONTATO E MAPA --- */
+        .contato-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            text-align: center;
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+
+        .info-item {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .info-item i {
+            font-size: 2rem;
+            color: var(--cor-destaque-verde);
+            margin-bottom: 10px;
+        }
+        
+        .info-item a {
+            color: var(--cor-texto-principal);
+            text-decoration: none;
+        }
+        
+        .info-item a:hover {
+            text-decoration: underline;
+        }
+
+        .mapa iframe {
+            border-radius: 10px;
+            border: 3px solid #fff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        /* --- 10. RODAPÉ --- */
+        footer {
+            background-color: #333;
+            color: #ccc;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .redes-sociais a {
+            color: var(--cor-texto-claro);
+            font-size: 1.6rem;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .redes-sociais a:hover {
+            color: var(--cor-destaque-verde);
+        }
+
+        /* --- 11. RESPONSIVIDADE PARA CELULARES --- */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+
+            header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 10px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero .container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+    </head>
 <body>
 
     <header>
         <div class="container">
             <div class="logo">
                 <h1>Dra. Even Frida Silva</h1>
-                <p>Fisioterapia Humanizada para Todas as Idades</p>
+                <p>Fisioterapia Humanizada</p>
             </div>
             <nav>
                 <ul>
@@ -28,31 +350,134 @@
         </div>
     </header>
 
-    <section id="inicio" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h2>Seu Caminho para o Equilíbrio e Bem-Estar</h2>
-                <p>Com a Dra. Even Frida Silva, cada movimento é um passo em direção à saúde plena. Fisioterapia especializada e acolhedora em Carapicuíba/SP.</p>
-                <a href="#agendamento" class="btn-principal">Agende Sua Consulta!</a>
+    <main>
+        <section id="inicio" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Seu Caminho para o Equilíbrio e Bem-Estar</h2>
+                    <p>Com um atendimento especializado e acolhedor, ajudo você e sua família a recuperarem o prazer de se movimentar sem dor. Tratamentos personalizados em Carapicuíba/SP.</p>
+                    <a href="#agendamento" class="btn-principal">Agende Sua Consulta!</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://placehold.co/450x450/3A6B35/FFFFFF?text=Dra.+Even+Silva" alt="Dra. Even Frida Silva sorrindo">
+                </div>
             </div>
-            <div class="hero-image">
-                <p>[Imagem da Dra. Even sorrindo e acolhedora]</p>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="sobre-mim" class="section-padrao">
-        <div class="container">
-            <h2>Quem é a Dra. Even Frida Silva?</h2>
-            <div class="sobre-content">
-                <div class="sobre-texto">
-                    <p>Com uma paixão genuína pela reabilitação e promoção da saúde, Dra. Even Frida Silva é fisioterapeuta formada com [mencionar alguma especialização principal, ex: foco em neuroreabilitação ou ortopedia]. Sua missão é proporcionar um tratamento individualizado e humanizado, utilizando as mais modernas técnicas baseadas em evidências para garantir os melhores resultados.</p>
-                    <p>Acredita que o movimento é vida e que cada paciente merece atenção e cuidado únicos, construindo um plano terapêutico que se adapta às suas necessidades e objetivos. Localizada em Carapicuíba, São Paulo, a clínica oferece um ambiente acolhedor e equipado para toda a família.</p>
-                    <a href="#" class="btn-secundario">Conheça Nossos Valores</a>
+        <section id="para-criancas" class="section-padrao">
+            <div class="container">
+                <h2>Fisio Kids: Movimento e Diversão para os Pequenos!</h2>
+                <p class="section-descricao">A Fisioterapia Infantil é um universo lúdico e essencial para o desenvolvimento saudável. Aqui, a reabilitação se transforma em brincadeira, estimulando o crescimento e a superação de desafios.</p>
+                <div class="grid-servicos">
+                    <div class="card-servico">
+                        <i class="fas fa-child icon-servico"></i>
+                        <h3>Desenvolvimento Motor</h3>
+                        <p>Auxílio em marcos do desenvolvimento como engatinhar, andar e correr com segurança.</p>
+                    </div>
+                    <div class="card-servico">
+                        <i class="fas fa-puzzle-piece icon-servico"></i>
+                        <h3>Reabilitação Lúdica</h3>
+                        <p>Recuperação de lesões e condições neurológicas através de jogos e brincadeiras.</p>
+                    </div>
+                    <div class="card-servico">
+                        <i class="fas fa-lungs icon-servico"></i>
+                        <h3>Fisio Respiratória Infantil</h3>
+                        <p>Cuidado especializado para problemas respiratórios em bebês e crianças.</p>
+                    </div>
                 </div>
-                <div class="sobre-imagem">
-                    <p>[Imagem da Dra. Even interagindo ou em ambiente de consultório]</p>
+                 <div class="cta-central">
+                    <a href="#agendamento" class="btn-principal">Converse sobre seu pequeno</a>
                 </div>
             </div>
+        </section>
+
+        <section id="bem-estar-saude" class="section-padrao">
+            <div class="container">
+                <h2>Fisio Vida: Cuidado Integral para seu Bem-Estar</h2>
+                <p class="section-descricao">Da prevenção ao tratamento, a Fisioterapia é sua aliada na busca por uma vida mais ativa, sem dores e com mais qualidade. Redescubra o prazer de se movimentar!</p>
+                <div class="grid-servicos">
+                    <div class="card-servico">
+                        <i class="fas fa-bone icon-servico"></i>
+                        <h3>Dores na Coluna e Articulações</h3>
+                        <p>Tratamento para dor nas costas, joelhos, ombros e outras regiões.</p>
+                    </div>
+                    <div class="card-servico">
+                        <i class="fas fa-heart-pulse icon-servico"></i>
+                        <h3>Reabilitação Pós-Cirúrgica</h3>
+                        <p>Acelere sua recuperação e retorne às atividades com segurança e confiança.</p>
+                    </div>
+                    <div class="card-servico">
+                        <i class="fas fa-person-walking icon-servico"></i>
+                        <h3>Qualidade de Vida para Idosos</h3>
+                        <p>Prevenção de quedas, manutenção da mobilidade e independência funcional.</p>
+                    </div>
+                </div>
+                 <div class="cta-central">
+                    <a href="#agendamento" class="btn-principal">Invista em você!</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="agendamento" class="section-padrao">
+            <div class="container">
+                <h2>Agendamento Rápido e Fácil!</h2>
+                <p class="section-descricao">Pronto(a) para começar sua jornada? Agende sua consulta diretamente pelo WhatsApp!</p>
+                
+                <a href="https://api.whatsapp.com/send?phone=5511999999999&text=Olá,%20gostaria%20de%20agendar%20uma%20consulta%20de%20fisioterapia." target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Agende pelo WhatsApp
+                </a>
+            </div>
+        </section>
+
+        <section id="contato" class="section-padrao">
+            <div class="container">
+                <h2>Onde me Encontrar</h2>
+                <div class="contato-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Endereço</h3>
+                        <p>Rua Exemplo, 123, Bairro Centro</p>
+                        <p>Carapicuíba - SP, CEP 06320-000</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fab fa-instagram"></i>
+                        <h3>Instagram</h3>
+                         <p><a href="https://www.instagram.com/seu_usuario_aqui" target="_blank">@seu_usuario_aqui</a></p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <h3>E-mail</h3>
+                        <p><a href="mailto:contato@draeven.com.br">contato@draeven.com.br</a></p>
+                    </div>
+                </div>
+                <div class="mapa">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58532.53234559828!2d-46.87754984179688!3d-23.5262972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cf015340187423%3A0x622c836e5f085731!2sCarapicu%C3%ADba%2C%20SP!5e0!3m2!1spt-BR!2sbr!4v1661605557789!5m2!1spt-BR!2sbr" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Dra. Even Frida Silva - Todos os direitos reservados.</p>
+            <div class="redes-sociais">
+                <a href="https://api.whatsapp.com/send?phone=5511999999999&text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/seu_usuario_aqui" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
         </div>
-    </section>
+    </footer>
+
+    <script>
+        // Script para rolagem suave ao clicar nos links do menu
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+    </body>
+</html>
